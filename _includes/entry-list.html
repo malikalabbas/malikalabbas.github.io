@@ -1,0 +1,5 @@
+<ul class="entries">
+  {%- for p in include.items %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% if p.description %} <span class="desc">&mdash; {{ p.description }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>

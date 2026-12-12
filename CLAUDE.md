@@ -26,14 +26,13 @@ This is a Jekyll 4 static site deployed to GitHub Pages at `https://malikalabbas
 - `_blog/` → `/blog/:name/` — blog posts and notes
 - `_blog` entries are also exposed under the name `musings` in some nav contexts (`/musings/` permalink shows in `_site/`)
 
-**Index pages** (`blog.md`, `projects.md`) iterate over their respective collections using `{% for p in site.blog %}` / `{% for p in site.projects %}` and render cards via the `.projects-grid` / `.project-card` CSS classes.
+**Lists of posts/projects** are plain inline lists rendered by `_includes/entry-list.html` (`{% include entry-list.html items=site.blog %}`), showing title + optional `description` front matter. Used on the homepage (`index.markdown`) and the index pages (`blog.md`, `projects.md`). There is no header nav bar: the homepage links to sections inline, and inner pages (`_layouts/page.html`) show a small "← Malik Alabbas" link above the title.
 
 **Layouts**:
-- `minima` theme provides `default`, `page`, `post` — all pages currently use `layout: page`
-- `_layouts/homepage.html` extends `default` with a two-column aside/main grid (currently unused by index.markdown, which uses `page`)
+- Theme is `no-style-please`; `_layouts/default.html`, `home.html` (homepage) and `page.html` (everything else) override it
 
-**Styling** (`assets/main.scss`): imports minima then adds overrides — card grid layout, hover animation, and footer styles.
+**Styling** (`assets/main.scss`): overrides on top of the theme's `/assets/css/main.css` — entry lists, homepage photo float, embed sizing, footer.
 
 **MathJax**: LaTeX rendering is loaded globally via `_includes/footer.html`. Use standard LaTeX delimiters (`$$...$$` for display, `\\(...\\)` for inline) in any page.
 
-**Footer** (`_includes/footer.html`): injects GitHub/LinkedIn links from `_config.yml` fields `github_username` and `linkedin_username`, plus the MathJax CDN script.
+**Footer** (`_includes/footer.html`): inline GitHub/LinkedIn/email links from `_config.yml` fields `github_username` and `linkedin_username`, plus the MathJax CDN script.
